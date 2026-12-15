@@ -1,16 +1,16 @@
 package Vikingo;
 
 public class Reformista extends Vikingo {
-
-	public Reformista(int edad, int peso, int nivelEmpatia, int nivelTibieza, int capacidadMontarDragones) {
-		super(edad, peso, nivelEmpatia, nivelTibieza, capacidadMontarDragones);
-	}
-
-	public void montarDragonesR() {
-		capacidadMontarDragones = (100 - peso - edad);
-	}
-	
-	public void empatiaReformista() {
-		nivelEmpatia = (nivelTibieza / 2);
-	}
+    private int tibieza;
+    
+    public Reformista(int edad, int peso, int tibieza) {
+        super(edad, peso);
+        this.tibieza = tibieza;
+    }
+    
+    //@Override marca que la hija redefine un método del padre.
+    @Override
+    public int getEmpatia() { return tibieza / 2; }
+    @Override
+    public int capacidadMontar() { return 100 - edad - peso; }
 }

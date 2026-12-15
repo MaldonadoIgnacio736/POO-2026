@@ -1,25 +1,18 @@
 package Vikingo;
 
-public class Vikingo {
-
-	protected int edad, peso, nivelEmpatia, nivelTibieza, capacidadMontarDragones;
-	
-	public Vikingo (int edad, int peso, int nivelEmpatia,int nivelTibieza,int capacidadMontarDragones) {
-		this.edad = edad;
-		this.peso = peso;
-		this.nivelEmpatia = nivelEmpatia;
-		this.nivelTibieza = nivelTibieza;
-		this.capacidadMontarDragones = capacidadMontarDragones;
-		}
-	
-	public boolean vikingoMontarDragon() {
-		if (capacidadMontarDragones > 70) {
-			return true;
-		} else return false;
-	}
-	
-	public void limiteMontarDragones() {
-		if (capacidadMontarDragones > 100) { capacidadMontarDragones = 100;} 
-	}
-	
+// abstract significa que Vikingo no se puede crear directamente. Solo existen conservadores, reformistas y subversivos.
+public abstract class Vikingo {
+	protected int edad;
+    protected int peso;
+    
+    public Vikingo(int edad, int peso) {
+        this.edad = edad;
+        this.peso = peso;
+    }
+    public abstract int getEmpatia();      // cada tipo la calcula distinto
+    public abstract int capacidadMontar(); // cada tipo la calcula distinto
+    
+    public boolean puedeMontar() {
+        return capacidadMontar() > 70;     // igual para todos
+    }
 }
